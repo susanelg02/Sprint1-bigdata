@@ -1,1 +1,20 @@
-
+services:
+  hive:
+    image: mafernandezd/bigdata-hive:init
+    container_name: hive-sprint1
+    hostname: hive-sprint1
+    ports:
+    - 127.0.0.1:9870:9870
+    - 127.0.0.1:10000:10000
+    volumes:
+    - hdfs:/data/hdfs
+    - metastore:/var/lib/hive
+    networks:
+    - bigdata
+volumes:
+  hdfs: {}
+  metastore: {}
+networks:
+  bigdata:
+    name: iebs2627-bigdata-net
+    driver: bridge
