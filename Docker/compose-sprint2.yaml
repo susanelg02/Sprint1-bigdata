@@ -1,0 +1,32 @@
+services:
+  hive:
+    image: mafernandezd/bigdata-hive:sprint1
+    container_name: hive-sprint1
+    hostname: hive-sprint1
+    ports:
+    - 127.0.0.1:9870:9870
+    - 127.0.0.1:10000:10000
+    volumes:
+    - hdfs:/data/hdfs
+    - metastore:/var/lib/hive
+    networks:
+    - bigdata
+  kafka:
+    image: mafernandezd/bigdata-kafka:init
+    container_name: bigdata-kafka
+    hostname: bigdata-kafka
+    ports:
+    - 127.0.0.1:8081:8081
+    - 127.0.0.1:8083:8083
+    volumes:
+    - kafka:/var/lib/confluent
+    networks:
+    - bigdata
+volumes:
+  hdfs: {}
+  metastore: {}
+  kafka: {}
+networks:
+  bigdata:
+    name: iebs2627-bigdata-net
+    driver: bridge
